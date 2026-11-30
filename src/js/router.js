@@ -1,5 +1,6 @@
 // File: src/js/router.js
 import { isLoggedIn, isAdmin } from "./api.js";
+import { showAppLoader, hideAppLoader } from "./components/appLoader.js";
 
 let routes = {};
 let currentController = null;
@@ -140,9 +141,14 @@ export function navigateTo(toPath, push = true) {
 
   currentController = controller;
 
-  // 4. Mount trang mới
+  // 4. Mount trang mới (hiện màn hình chờ trong lúc trang khởi tạo & tải dữ liệu)
   if (controller && typeof controller.mount === "function" && appContainer) {
-    controller.mount(appContainer, navigateTo);
+    showAppLoader("Đang tải trang...");
+    try {
+      controller.mount(appContainer, navigateTo);
+    } finally {
+      hideAppLoader();
+    }
   }
 
   // 5. Xử lý cuộn trang
