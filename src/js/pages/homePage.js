@@ -3,6 +3,7 @@ import { renderHeader } from "../components/header.js";
 import { renderFooter } from "../components/footer.js";
 import { renderHomeView } from "../views/homeView.js";
 import { fetchEdges, fetchForecast, CONGESTION_LEVELS, parseSpeedKmh } from "../api.js";
+import { showAppLoader, hideAppLoader, forceHideAppLoader } from "../components/appLoader.js";
 
 const LEVEL_CLASS_MAP = {
   1: { textClass: "text-green", label: "Thông thoáng" },
@@ -15,6 +16,7 @@ async function initTrafficData() {
   const status = document.getElementById("hotspot-status");
   if (!status) return;
 
+  showAppLoader("Đang tải dữ liệu giao thông...");
   try {
     const edges = await fetchEdges();
     initStreetAutocomplete(edges);
@@ -23,6 +25,8 @@ async function initTrafficData() {
   } catch (err) {
     status.textContent = `Không tải được dữ liệu giao thông: ${err.message}`;
     status.style.color = "#dc2626";
+  } finally {
+    hideAppLoader();
   }
 }
 

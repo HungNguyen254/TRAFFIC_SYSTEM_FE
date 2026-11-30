@@ -25,6 +25,7 @@ import {
   CONGESTION_LEVELS,
   NO_DATA_COLOR,
 } from "../api.js";
+import { showAppLoader, hideAppLoader } from "../components/appLoader.js";
 
 let activeMap = null;
 let activeChart = null;
@@ -1299,6 +1300,7 @@ function initMapPage() {
 
   async function loadInitialRoads() {
     const requestId = ++initialRoadRequestId;
+    showAppLoader("Đang tải dữ liệu bản đồ giao thông...");
     setMapStatus("loading", "Đang tải dữ liệu đường giao thông...");
     setTrafficSliderEnabled(false);
     setTrafficTimeStatus("Đang tải tình trạng giao thông...", false, true);
